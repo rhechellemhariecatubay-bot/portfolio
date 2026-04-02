@@ -1,0 +1,285 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rhechelle Mharie Catubay — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'portfolio/css/style.css' %}">
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="nav__logo"></div>
+    <ul class="nav__links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certifications">Certs</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav__toggle" id="navToggle">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-menu__close" id="mobileClose">✕</button>
+    <ul>
+      <li><a href="#home" class="mobile-link">Home</a></li>
+      <li><a href="#about" class="mobile-link">About</a></li>
+      <li><a href="#skills" class="mobile-link">Skills</a></li>
+      <li><a href="#projects" class="mobile-link">Projects</a></li>
+      <li><a href="#certifications" class="mobile-link">Certs</a></li>
+      <li><a href="#contact" class="mobile-link">Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero__bg-text">PORTFOLIO</div>
+    <div class="hero__content">
+      <div class="hero__left">
+        <p class="hero__eyebrow">✦ Software Developer & Student</p>
+        <h1 class="hero__name">
+          <span class="hero__name--first">RHECHELLE</span>
+          <span class="hero__name--italic">Mharie</span>
+          <span class="hero__name--last">CATUBAY</span>
+        </h1>
+        <p class="hero__sub">Negros Oriental State University</p>
+        <div class="hero__tags">
+          <span class="tag">Python</span>
+          <span class="tag">Django</span>
+          <span class="tag">Web Dev</span>
+        </div>
+        <a href="#contact" class="btn-primary">Get In Touch ↗</a>
+      </div>
+      <div class="hero__right">
+        <div class="hero__photo-wrap">
+          <div class="hero__photo-border"></div>
+          <img src="{% static 'portfolio/images/profile.jpg' %}" alt="Rhechelle Mharie Catubay" class="hero__photo">
+          <div class="hero__photo-label">
+            <span>Available for</span>
+            <strong>Opportunities</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="section-tag">✦ ABOUT ME</div>
+    <div class="about__grid">
+      <div class="about__left">
+        <h2 class="about__heading">
+          Passionate<br>
+          <em>Learner &</em><br>
+          Builder
+        </h2>
+        <div class="about__decor">
+          <div class="pink-square"></div>
+          <div class="pink-square pink-square--sm"></div>
+        </div>
+      </div>
+      <div class="about__right">
+        <p class="about__bio">
+          Hi! I'm <strong>Rhechelle Mharie Catubay</strong>, a Computer Science student at 
+          <strong>Negros Oriental State University</strong> with a deep passion for programming 
+          and building real-world applications.
+        </p>
+        <p class="about__bio">
+          I specialize in <strong>Python development</strong> and have been honing my skills 
+          through hands-on coding, online certifications, and building Django-based web applications. 
+          I thrive on solving problems through clean, efficient code.
+        </p>
+        <div class="about__stats">
+          <div class="stat">
+            <span class="stat__num">3+</span>
+            <span class="stat__label">Certifications</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num">2+</span>
+            <span class="stat__label">Projects Built</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num">1+</span>
+            <span class="stat__label">Year Coding</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="skills" id="skills">
+    <div class="section-tag">✦ WHAT I DO</div>
+    <div class="skills__header">
+      <h2>I <em>Create</em></h2>
+      <p>Technologies & tools I work with</p>
+    </div>
+    <div class="skills__grid">
+      {% for skill in skills %}
+      <div class="skill-card" data-level="{{ skill.level }}">
+        <div class="skill-card__icon">{{ skill.icon }}</div>
+        <div class="skill-card__info">
+          <span class="skill-card__name">{{ skill.name }}</span>
+          <span class="skill-card__percent">{{ skill.level }}%</span>
+        </div>
+        <div class="skill-card__bar">
+          <div class="skill-card__fill" style="width: 0%" data-width="{{ skill.level }}%"></div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="skills__tools">
+      <span class="tool-badge">PyCharm</span>
+      <span class="tool-badge">VS Code</span>
+      <span class="tool-badge">Git & GitHub</span>
+
+
+      <span class="tool-badge">Command Line</span>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="projects" id="projects">
+    <div class="section-tag">✦ THE CASE</div>
+    <div class="projects__header">
+      <h2>Projects & <em>Work</em></h2>
+    </div>
+    <div class="projects__grid">
+      {% for project in projects %}
+      <div class="project-card reveal">
+        <div class="project-card__icon">{{ project.icon }}</div>
+        <h3 class="project-card__title">{{ project.title }}</h3>
+        <p class="project-card__desc">{{ project.description }}</p>
+        <div class="project-card__tech">
+          {% for tech in project.tech %}
+          <span class="tech-tag">{{ tech }}</span>
+          {% endfor %}
+        </div>
+        <div class="project-card__arrow">→</div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section class="certs" id="certifications">
+    <div class="section-tag">✦ EDUCATION</div>
+    <div class="certs__header">
+      <h2>Certifications &<br><em>Training</em></h2>
+    </div>
+    <div class="certs__grid">
+      {% for cert in certifications %}
+      <div class="cert-card reveal">
+        {% if cert.image %}
+        <div class="cert-card__img-wrap">
+          <img src="{% static cert.image %}" alt="{{ cert.title }}" class="cert-card__img">
+          <div class="cert-card__overlay">
+            <span>View Certificate</span>
+          </div>
+        </div>
+        {% else %}
+        <div class="cert-card__placeholder">
+          <span>🎓</span>
+        </div>
+        {% endif %}
+        <div class="cert-card__body">
+          <span class="cert-card__year">{{ cert.year }}</span>
+          <h3 class="cert-card__title">{{ cert.title }}</h3>
+          <p class="cert-card__issuer">{{ cert.issuer }}</p>
+          <p class="cert-card__desc">{{ cert.description }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="contact__bg-text">CONTACT</div>
+    <div class="section-tag">✦ GET IN TOUCH</div>
+    <div class="contact__grid">
+      <div class="contact__left">
+        <h2 class="contact__heading">
+          Let's<br>
+          <em>Work</em><br>
+          Together
+        </h2>
+        <div class="contact__info">
+          <a href="mailto:rhechellemhariecatubay@gmail.com" class="contact__link">
+            <div class="contact__link-icon">✉</div>
+            <div>
+              <span class="contact__link-label">Email</span>
+              <span class="contact__link-value">rhechellemhariecatubay@gmail.com</span>
+            </div>
+          </a>
+          <div class="contact__link">
+            <div class="contact__link-icon">📍</div>
+            <div>
+              <span class="contact__link-label">Location</span>
+              <span class="contact__link-value">Negros Oriental, Philippines</span>
+            </div>
+          </div>
+          <div class="contact__link">
+            <div class="contact__link-icon">🎓</div>
+            <div>
+              <span class="contact__link-label">University</span>
+              <span class="contact__link-value">Negros Oriental State University</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact__right">
+        <form class="contact-form" id="contactForm" method="POST" action="{% url 'contact' %}">
+          {% csrf_token %}
+          <div class="form-row">
+            <div class="form-group">
+              <label>Your Name</label>
+              {{ form.name }}
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              {{ form.email }}
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Subject</label>
+            {{ form.subject }}
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            {{ form.message }}
+          </div>
+          <button type="submit" class="btn-primary btn-full">
+            Send Message ↗
+          </button>
+          <div class="form-success" id="formSuccess" style="display:none">
+            ✓ Message sent! I'll get back to you soon.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__logo">RMC</div>
+      <p class="footer__copy">© 2026 Rhechelle Mharie Catubay · Built with Django </p>
+      <div class="footer__links">
+        <a href="mailto:rhechellemhariecatubay@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{% static 'portfolio/js/main.js' %}"></script>
+</body>
+</html>
